@@ -1,0 +1,12 @@
+# --- Orchestration core ---
+langgraph>=0.2.28
+langchain>=0.3.7
+langchain-core>=0.3.15
+
+# --- LLM providers (install at least one; select via TAX_AGENT_MODEL) ---
+langchain-anthropic>=0.2.4
+langchain-openai>=0.2.5
+
+# --- Utilities ---
+pydantic>=2.7
+python-dotenv>=1.0.1
