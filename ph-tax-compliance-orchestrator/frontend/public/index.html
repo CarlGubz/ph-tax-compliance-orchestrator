@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PH Tax Compliance Orchestrator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">₱</span>
+        <div>
+          <div class="brand-title">PH Tax Compliance</div>
+          <div class="brand-subtitle">Orchestrator</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="chat">💬 Chat Assistant</button>
+        <button class="nav-item" data-view="calculators">🧮 Tax Calculators</button>
+        <button class="nav-item" data-view="calendar">📅 Compliance Calendar</button>
+        <button class="nav-item" data-view="about">ℹ️ About</button>
+      </nav>
+      <div class="sidebar-footer">
+        <label for="api-base">API base URL</label>
+        <input id="api-base" type="text" value="http://localhost:8000/api" />
+        <div class="status-row">
+          <span id="conn-dot" class="dot"></span>
+          <span id="conn-label">checking backend…</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- CHAT VIEW -->
+      <section id="view-chat" class="view active">
+        <header class="view-header">
+          <h1>Chat with the Orchestrator</h1>
+          <p>Ask about VAT, income tax, withholding tax, penalties, or filing deadlines.</p>
+        </header>
+        <div id="chat-window" class="chat-window"></div>
+        <form id="chat-form" class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="e.g. I'm non-VAT with ₱480,000 in Q3 sales — what's my percentage tax?" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+        <div class="quick-prompts">
+          <button data-prompt="I'm VAT-registered with ₱850,000 gross sales this quarter and ₱45,000 input VAT. What do I owe and which form do I file?">VAT example</button>
+          <button data-prompt="I paid a supplier ₱120,000 for services rendered. How much EWT should I withhold and what forms are involved?">EWT example</button>
+          <button data-prompt="My net taxable income this year is ₱650,000 as a self-employed professional. What's my income tax due?">Income tax example</button>
+          <button data-prompt="I filed and paid my 2550Q 20 days late with ₱30,000 basic tax due. What's the penalty?">Penalty example</button>
+          <button data-prompt="What BIR deadlines are coming up in the next 45 days?">Upcoming deadlines</button>
+        </div>
+      </section>
+
+      <!-- CALCULATORS VIEW -->
+      <section id="view-calculators" class="view">
+        <header class="view-header">
+          <h1>Tax Calculators</h1>
+          <p>Deterministic tools — same math the agents use, called directly (no LLM).</p>
+        </header>
+        <div class="calc-grid" id="calc-grid"></div>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+      <section id="view-calendar" class="view">
+        <header class="view-header">
+          <h1>BIR Compliance Calendar</h1>
+          <p>Upcoming filing deadlines for the core recurring forms.</p>
+        </header>
+        <div class="calendar-controls">
+          <label>Horizon (days): <input id="horizon-days" type="number" value="60" min="1" max="365" /></label>
+          <button id="refresh-calendar">Refresh</button>
+        </div>
+        <div id="calendar-list" class="calendar-list"></div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section id="view-about" class="view">
+        <header class="view-header">
+          <h1>About this project</h1>
+        </header>
+        <div class="about-card">
+          <p>The <strong>PH Tax Compliance Orchestrator</strong> is a full-stack agentic
+          reference project built with <strong>Microsoft Agent Framework</strong> (Python).
+          A top-level orchestrator agent routes questions to four domain specialists —
+          VAT/Percentage Tax, Income Tax, Withholding Tax, and Penalties/Deadlines — each
+          bound to deterministic, unit-tested Python tools so the actual arithmetic is
+          never left to the language model.</p>
+          <p><strong>Disclaimer:</strong> This tool is for educational and workflow-automation
+          purposes only. It is not a substitute for advice from a Philippine CPA, tax
+          lawyer, or the Bureau of Internal Revenue. Always confirm rates, thresholds, and
+          deadlines against the latest official BIR issuances before filing or paying.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

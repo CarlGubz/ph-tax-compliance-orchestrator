@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and edit.
+project_name   = "phtax"
+environment    = "dev"
+region         = "sgp1"
+github_repo    = "yourname/ph-tax-compliance-orchestrator"
+github_branch  = "main"
+openai_api_key = "sk-..."
+api_auth_key   = ""

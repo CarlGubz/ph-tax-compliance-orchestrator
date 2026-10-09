@@ -1,0 +1,17 @@
+# Azure Developer CLI (azd) service definition — standby file.
+# Usage: azd init -e ph-tax-orchestrator ; azd up
+name: ph-tax-compliance-orchestrator
+metadata:
+  template: ph-tax-compliance-orchestrator@1.0.0
+services:
+  backend:
+    project: ./backend
+    language: python
+    host: containerapp
+    docker:
+      path: ../deploy/docker/Dockerfile.backend
+      context: ..
+  frontend:
+    project: ./frontend/public
+    language: js
+    host: staticwebapp

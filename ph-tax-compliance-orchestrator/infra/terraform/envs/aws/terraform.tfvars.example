@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and edit.
+project_name    = "phtax"
+environment     = "dev"
+aws_region      = "ap-southeast-1"
+container_image = "public.ecr.aws/docker/library/httpd:latest"
+openai_api_key  = "sk-..."

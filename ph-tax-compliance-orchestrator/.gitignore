@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Env files
+.env
+*.env
+!*.env.example
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+crash.log
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Node (if you later add a bundler to the frontend)
+node_modules/

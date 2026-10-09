@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and edit.
+project_name        = "phtax"
+environment         = "dev"
+location            = "southeastasia"
+container_image     = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
+deploy_azure_openai  = true

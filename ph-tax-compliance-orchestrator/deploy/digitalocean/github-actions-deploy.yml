@@ -1,0 +1,22 @@
+# Standby GitHub Actions workflow — copy to .github/workflows/deploy-do.yml
+# to enable. Requires repo secret: DIGITALOCEAN_ACCESS_TOKEN, and DO_APP_ID.
+name: deploy-digitalocean
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+      - name: Trigger App Platform deployment
+        run: doctl apps create-deployment ${{ secrets.DO_APP_ID }}

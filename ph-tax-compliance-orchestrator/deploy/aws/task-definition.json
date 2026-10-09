@@ -1,0 +1,43 @@
+{
+  "family": "ph-tax-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "<ecsTaskExecutionRoleArn>",
+  "taskRoleArn": "<ecsTaskRoleArn>",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "<accountId>.dkr.ecr.<region>.amazonaws.com/ph-tax-backend:latest",
+      "portMappings": [{ "containerPort": 8000, "protocol": "tcp" }],
+      "essential": true,
+      "environment": [
+        { "name": "ENVIRONMENT", "value": "aws" },
+        { "name": "MODEL_PROVIDER", "value": "openai" },
+        { "name": "OPENAI_MODEL", "value": "gpt-4o-mini" }
+      ],
+      "secrets": [
+        {
+          "name": "OPENAI_API_KEY",
+          "valueFrom": "<secretsManagerArn>:OPENAI_API_KEY::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ph-tax-backend",
+          "awslogs-region": "<region>",
+          "awslogs-stream-prefix": "backend"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')\" || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 15
+      }
+    }
+  ]
+}
